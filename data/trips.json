@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Gale Reef",
+    "image": "reef1.jpg",
+    "resort": "Gale Reef",
+    "length": "4 days / 3 nights",
+    "description": "Gale Reef: Enjoy a beautiful reef getaway with clear water, ocean views, and relaxing island activities."
+  },
+  {
+    "name": "Dawson’s Reef",
+    "image": "reef2.jpg",
+    "resort": "Dawson’s Reef",
+    "length": "4 days / 3 nights",
+    "description": "Dawson’s Reef: A peaceful tropical escape with snorkeling, warm beaches, and scenic views."
+  },
+  {
+    "name": "Claire’s Reef",
+    "image": "reef3.jpg",
+    "resort": "Claire’s Reef",
+    "length": "4 days / 3 nights",
+    "description": "Claire’s Reef: A relaxing reef vacation with ocean air, island comfort, and memorable activities."
+  }
+]
