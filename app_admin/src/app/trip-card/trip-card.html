@@ -1,19 +1,21 @@
-<div class="card">
-  <div class="card-header">{{ trip.name }}</div>
+<div class="card mb-3">
+  <div class="card-header">
+    {{ trip.name }}
+  </div>
 
-  <img [src]="'assets/images/' + trip.image" alt="trip thumbnail" class="card-img-top">
+  <img
+    class="card-img-top"
+    [src]="'/assets/images/' + trip.image"
+    [alt]="trip.name">
 
   <div class="card-body">
-    <h6 class="card-subtitle mb-2 text-muted">
-      {{ trip.resort }}
-    </h6>
+    <h5 class="card-title">{{ trip.resort }}</h5>
+    <p class="card-text">{{ trip.length }}</p>
+    <p class="card-text">{{ trip.perPerson }}</p>
+    <p class="card-text">{{ trip.description }}</p>
 
-    <p class="card-subtitle mt-3 mb-3 text-muted">
-      {{ trip.length }} only {{ trip.perPerson }} per person
-    </p>
-
-    <p class="card-text">
-      {{ trip.description }}
-    </p>
+    <a class="btn btn-secondary" [routerLink]="['/edit-trip', trip.code]">
+      Edit
+    </a>
   </div>
 </div>

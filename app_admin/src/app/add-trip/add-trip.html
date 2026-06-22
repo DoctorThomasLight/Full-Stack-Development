@@ -1,0 +1,49 @@
+<div class="container">
+  <h1>Add Trip</h1>
+
+  <form (ngSubmit)="addTrip()">
+    <div class="mb-3">
+      <label class="form-label">Code</label>
+      <input class="form-control" name="code" [(ngModel)]="newTrip.code" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input class="form-control" name="name" [(ngModel)]="newTrip.name" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Length</label>
+      <input class="form-control" name="length" [(ngModel)]="newTrip.length" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Start</label>
+      <input class="form-control" type="date" name="start" [(ngModel)]="newTrip.start" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Resort</label>
+      <input class="form-control" name="resort" [(ngModel)]="newTrip.resort" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Per Person</label>
+      <input class="form-control" name="perPerson" [(ngModel)]="newTrip.perPerson" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Image</label>
+      <input class="form-control" name="image" [(ngModel)]="newTrip.image" required>
+      <small class="form-text text-muted">Example: reef1.jpg</small>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" name="description" [(ngModel)]="newTrip.description" required></textarea>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Save Trip</button>
+  </form>
+</div>
+10. src/app/edit-trip/edit-trip.ts

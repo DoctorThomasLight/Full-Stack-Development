@@ -1,34 +1,34 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { NgFor } from '@angular/common';
 
-import { Trip } from '../models/trip';
 import { TripCard } from '../trip-card/trip-card';
 import { TripData } from '../services/trip-data';
+import { Trip } from '../models/trip';
 
 @Component({
   selector: 'app-trip-listing',
-  imports: [CommonModule, TripCard],
+  standalone: true,
+  imports: [TripCard, RouterLink, NgFor],
   templateUrl: './trip-listing.html',
-  styleUrl: './trip-listing.css',
+  styleUrl: './trip-listing.css'
 })
 export class TripListing implements OnInit {
   trips: Trip[] = [];
-  message: string = 'Loading trips...';
 
-  constructor(private tripDataService: TripData) {}
+  constructor(
+    private tripDataService: TripData,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
-    console.log('TripListing ngOnInit fired');
-
     this.tripDataService.getTrips().subscribe({
-      next: (value: Trip[]) => {
-        console.log('Trips received:', value);
-        this.trips = value;
-        this.message = `There are ${value.length} trips available.`;
+      next: (data) => {
+        this.trips = data;
+        this.cdr.detectChanges();
       },
-      error: (error: any) => {
-        console.log('Trip API error:', error);
-        this.message = 'Error loading trips.';
+      error: (err) => {
+        console.error('Error loading trips:', err);
       }
     });
   }
